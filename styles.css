@@ -1,0 +1,63 @@
+:root {
+  color-scheme: dark;
+  --ink: #f5f7fa;
+  --muted: #c8d0d9;
+  --surface: #1f2024;
+  --blue: #1570c8;
+  --teal: #008b8b;
+  --violet: #6d3bb8;
+  --gap: 1rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #111216;
+  color: var(--ink);
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.brand, .site-nav a, .menu-toggle { color: var(--ink); }
+.brand { font-weight: 700; letter-spacing: .08em; text-decoration: none; }
+.site-nav { display: flex; gap: .5rem; }
+.site-nav a { padding: .5rem .75rem; text-decoration: none; }
+.site-nav a:hover, .site-nav a:focus-visible, .menu-toggle:focus-visible { outline: 2px solid #ffd447; outline-offset: 3px; }
+.menu-toggle { display: none; border: 0; background: var(--blue); padding: .5rem .75rem; font: inherit; }
+
+main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); max-width: 72rem; margin: 0 auto; padding: 0 1rem 2rem; }
+.tile { min-height: 14rem; padding: clamp(1.25rem, 4vw, 3rem); background: var(--surface); }
+.tile-hero { grid-column: 1 / -1; background: var(--blue); }
+.tile-game { background: var(--teal); }
+.eyebrow { margin: 0 0 .5rem; font-size: .8rem; font-weight: 700; letter-spacing: .15em; }
+h1, h2 { margin: 0 0 .75rem; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+p { max-width: 42rem; color: var(--muted); }
+.tile-hero p { color: var(--ink); }
+
+@media (max-width: 48rem) {
+  .site-header { flex-wrap: wrap; }
+  .menu-toggle { display: block; }
+  .site-nav { display: none; flex-basis: 100%; flex-direction: column; }
+  .site-nav.is-open { display: flex; }
+  .site-nav a { background: var(--violet); }
+  main { grid-template-columns: 1fr; }
+  .tile-hero { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
