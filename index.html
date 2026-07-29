@@ -7,6 +7,7 @@
   <title>Professional Portfolio</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <script src="game.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -15,6 +16,9 @@
     <nav id="site-nav" class="site-nav" aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
       <a href="#games">Games</a>
     </nav>
   </header>
@@ -29,13 +33,57 @@
     <section id="about" class="tile" aria-labelledby="about-title">
       <p class="eyebrow">ABOUT</p>
       <h2 id="about-title">About</h2>
+      <img class="profile-avatar" src="assets/profile-avatar.png" alt="AI-generated profile avatar">
       <p>Profile content will be added as the public information scope is confirmed.</p>
+    </section>
+
+    <section id="experience" class="tile" aria-labelledby="experience-title">
+      <p class="eyebrow">EXPERIENCE</p>
+      <h2 id="experience-title">Experience</h2>
+      <p>Professional experience details are private until publication is approved.</p>
+    </section>
+
+    <section id="projects" class="tile" aria-labelledby="projects-title">
+      <p class="eyebrow">PROJECTS</p>
+      <h2 id="projects-title">Projects</h2>
+      <p>Selected project details are private until publication is approved.</p>
+    </section>
+
+    <section id="contact" class="tile" aria-labelledby="contact-title">
+      <p class="eyebrow">CONTACT</p>
+      <h2 id="contact-title">Contact</h2>
+      <p>Contact details are private. Public contact information will be added only after approval.</p>
     </section>
 
     <section id="games" class="tile tile-game" aria-labelledby="games-title">
       <p class="eyebrow">GAMES</p>
       <h2 id="games-title">Worm Game</h2>
-      <p>The game area is ready. Full gameplay will be implemented in the next development loop.</p>
+      <div class="game-hud" aria-live="polite">
+        <span>Score <strong id="game-score">0</strong></span>
+        <span>High score <strong id="game-high-score">0</strong></span>
+        <span>Level <strong id="game-level">1</strong>/10</span>
+        <span>Lives <strong id="game-lives">3</strong>/3</span>
+      </div>
+      <div class="game-layout">
+        <canvas id="game-canvas" width="320" height="320" aria-label="Worm Game board"></canvas>
+        <div class="game-panel">
+          <div class="game-actions">
+            <button id="game-start" type="button">Start</button>
+            <button id="game-pause" type="button">Pause</button>
+            <button id="game-restart" type="button">Restart</button>
+          </div>
+          <p id="game-message" class="game-message" role="status">Press Start to play.</p>
+          <div class="touch-controls" aria-label="Touch controls">
+            <button type="button" data-direction="up" aria-label="Move up">▲</button>
+            <div>
+              <button type="button" data-direction="left" aria-label="Move left">◀</button>
+              <button type="button" data-direction="down" aria-label="Move down">▼</button>
+              <button type="button" data-direction="right" aria-label="Move right">▶</button>
+            </div>
+          </div>
+          <p class="game-help">Use arrow keys, WASD, or the touch buttons.</p>
+        </div>
+      </div>
     </section>
   </main>
 </body>
